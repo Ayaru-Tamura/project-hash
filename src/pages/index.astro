@@ -1,11 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const fade = true;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Enter</title>
+    <style>
+      body {
+        margin: 0;
+        background: #000;
+        color: #ccc;
+        font-family: 'Courier New', monospace;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .ring {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(
+          red, orange, yellow, green, cyan, blue, violet, red
+        );
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        animation: spin 10s linear infinite;
+      }
+
+      .enter {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: opacity 0.4s ease;
+        text-decoration: none;
+        color: #ccc;
+      }
+
+      .enter:hover {
+        opacity: 0.6;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ring"></div>
+    <a class="enter" href="/albums">Enter</a>
+  </body>
+</html>
